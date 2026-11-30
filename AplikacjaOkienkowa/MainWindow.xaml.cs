@@ -33,7 +33,10 @@ namespace AplikacjaOkienkowa
                 new Product("Chipsy", 7.50, "Przekąski", 10, 1),
                 new Product("Czekolada", 12.50, "Słodycze", 5, 1)
             };
-
+            AktualizujStatystki();
+        }
+        private void AktualizujStatystki()
+        {
             EtykietaLiczbaProduktow.Text = $"{products.Count}";
             EtykietaWartoscMagazynu.Text = $"{Product.ObliczWartoscMagazynu(products):C}";
         }
@@ -45,7 +48,41 @@ namespace AplikacjaOkienkowa
 
         private void UsunButton(object sender, RoutedEventArgs e)
         {
-            products.RemoveAt(products.Count - 1);
+            if(products.Count > 0)
+            {
+                MessageBoxResult ResultUsuniecie = MessageBox.Show($"Czy napewno chcesz usunąć (nazwa produktu)?",
+                    "Usunięcie produktu",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+                if (ResultUsuniecie == MessageBoxResult.Yes)
+                {
+                    products.RemoveAt(products.Count - 1);
+                    AktualizujStatystki();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Lista jest pusta!",
+                    "Lista",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                ButtonUsun.IsEnabled = false;
+            }
+
+        }
+
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            ////to tylko wyświetli  okienko ale nie zrobi nic z informacją zwrotną
+            //MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show("Zamknąć katalog?", 
+                                                 "Zamykanie", 
+                                                 MessageBoxButton.YesNo, 
+                                                 MessageBoxImage.Question);
+            if (result == MessageBoxResult.No) 
+            {
+                e.Cancel = true;
+            }
         }
     }
 }
