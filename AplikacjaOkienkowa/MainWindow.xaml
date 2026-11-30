@@ -103,11 +103,13 @@
             <Button Grid.Row="1" Grid.Column="2" Content="Usuń"
                     x:Name="ButtonUsun"
                     Width="auto"
-                    Margin="0,0,10,0"/>
+                    Margin="0,0,10,0" Click="UsunButton"/>
             <Button Grid.Row="1" Grid.Column="3" Content="Zamknij"
                     x:Name="ButtonZamknij"
                     Width="auto"
-                    Margin="0,0,10,0"/>
+                    Margin="0,0,10,0"
+                    Click="ZamknijOknoButton"
+/>
         </Grid>
         <!--
         <StackPanel Grid.Row="2" Grid.Column="0" 

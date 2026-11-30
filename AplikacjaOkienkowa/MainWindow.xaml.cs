@@ -17,12 +17,13 @@ namespace AplikacjaOkienkowa
     /// </summary>
     public partial class MainWindow : Window
     {
+        private List<Product> products;
         public MainWindow()
         {
             InitializeComponent();
 
             //stwórz listę kilku produktów
-            List<Product> products = new List<Product>
+            products = new List<Product>
             {
                 new Product("Mleko", 2.50, "Nabiał", 5, 0),
                 new Product("Yogurt", 10.00, "Nabiał", 5, 0),
@@ -35,6 +36,16 @@ namespace AplikacjaOkienkowa
 
             EtykietaLiczbaProduktow.Text = $"{products.Count}";
             EtykietaWartoscMagazynu.Text = $"{Product.ObliczWartoscMagazynu(products):C}";
+        }
+
+        private void ZamknijOknoButton(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void UsunButton(object sender, RoutedEventArgs e)
+        {
+            products.RemoveAt(products.Count - 1);
         }
     }
 }
