@@ -34,6 +34,7 @@ namespace AplikacjaOkienkowa
                 new Product("Czekolada", 12.50, "Słodycze", 5, 1)
             };
             AktualizujStatystki();
+            ButtonDodaj.IsEnabled = false;
         }
         private void AktualizujStatystki()
         {
@@ -103,6 +104,57 @@ namespace AplikacjaOkienkowa
             else{
                 CheckBox_DostepnoscProduktu.Content = "Produkt niedostępny";
             }
+        }
+
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
+        {
+            TextBox pole = (TextBox)sender;
+            if(pole == TextboxNazwaProduktu)
+            {
+                bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+            }
+            if (pole == TextboxCenaProduktu || pole == TextboxIloscProduktu)
+            {
+                //sprawdzamy poprawność liczbową wpisanych danych
+                bool poprawneDane = true;
+                //jeżęli pole jest puste to też uznajemy że danne są niepoprawne
+                if (pole.Text == "")
+                {
+                    poprawneDane = false;
+                }            
+                if (double.TryParse(pole.Text, out double wynik))
+                {
+                    if (wynik < 0) poprawneDane = false;
+                }
+                else
+                {
+                    poprawneDane = false;
+                }
+                //zmień kolor pola w zależności od poprawności dannych
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                if(TextboxNazwaProduktu.Background == Brushes.White &&
+                    TextboxCenaProduktu.Background == Brushes.White &&
+                    TextboxIloscProduktu.Background == Brushes.White)
+                {
+                    ButtonDodaj.IsEnabled = true; //jeżeli wszytkie pola są poprawne wmyka przycisk
+                }
+                else
+                {
+                    ButtonDodaj.IsEnabled = false; //jeżeli niepoprawne zostaje wyłączony
+                }
+                GenerujPodglad();
+            }
+        }
+        public void GenerujPodglad()
+        {
+            string podgladProduktu = string.Empty;
+            podgladProduktu += $"Nazwa: {TextboxNazwaProduktu.Text}, \n";
+            podgladProduktu += $"Cena: {TextboxCenaProduktu.Text}, \n";
+            podgladProduktu += $"Ilość: {TextboxIloscProduktu.Text}, \n";
+            podgladProduktu += $"Kategoria: {(ComboboxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}, \n";
+            podgladProduktu += $"Dostępność: {(CheckBox_DostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
+            EtykietaPodglad.Text = podgladProduktu;
         }
     }
 }
