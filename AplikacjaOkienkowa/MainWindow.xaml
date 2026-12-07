@@ -50,6 +50,7 @@
                 <RowDefinition Height = "auto"/>
                 <RowDefinition Height = "auto"/>
                 <RowDefinition Height = "auto"/>
+                <RowDefinition Height = "auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -69,15 +70,16 @@
             <TextBox x:Name ="TextboxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0, 10"/>
             <!--Kategoria-->
             <TextBlock Grid.Row="3" Grid.Column="0" Text="Kategoria:" VerticalAlignment="Center" Margin="0, 10"/>
-            <ComboBox x:Name ="ComboboxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0, 10">
+            <ComboBox x:Name ="ComboboxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0, 10" SelectionChanged="NowyProduktZmianaKategorii">
                 <ComboBoxItem Content="Kategoria 1"/>
                 <ComboBoxItem Content="Kategoria 2"/>
                 <ComboBoxItem Content="Kategoria 3"/>
             </ComboBox>
             <!--Dostępność-->
-            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" Content="Produkt dostępny" Margin="0, 10"/>
+            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" x:Name="CheckBox_DostepnoscProduktu" Content="Produkt dostępny" Margin="0, 10" Checked="ZmianaDostepnosci" Unchecked="ZmianaDostepnosci"/>
             <!--Dodaj-->
             <Button x:Name="ButtonDodaj" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Dodaj" />
+            <TextBlock  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" x:Name="EtykietaPodglad" Text="Podgląd" Margin="0, 10"/>
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>

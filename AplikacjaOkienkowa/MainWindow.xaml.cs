@@ -84,5 +84,25 @@ namespace AplikacjaOkienkowa
                 e.Cancel = true;
             }
         }
+
+        private void NowyProduktZmianaKategorii(object sender, SelectionChangedEventArgs e)
+        {
+            if(ComboboxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
+            {
+                string wybranaKategoria = wybranaPozycja.Content.ToString() ?? string.Empty;
+                EtykietaPodglad.Text = $"Wybrano kategorie: {wybranaKategoria}";
+            }
+        }
+
+        private void ZmianaDostepnosci(object sender, RoutedEventArgs e)
+        {
+            if (CheckBox_DostepnoscProduktu.IsChecked == true) 
+            {
+                CheckBox_DostepnoscProduktu.Content = "Produkt dostępny";
+            }
+            else{
+                CheckBox_DostepnoscProduktu.Content = "Produkt niedostępny";
+            }
+        }
     }
 }
