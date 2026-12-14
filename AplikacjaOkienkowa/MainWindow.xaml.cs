@@ -189,6 +189,17 @@ namespace AplikacjaOkienkowa
             //dodajemy produkt do listy
             products.Add(nowyProdukt);
             AktualizujStatystki();
+            WyczyscFormularz();
+        }
+        private void WyczyscFormularz()
+        {
+            TextboxNazwaProduktu.Text = string.Empty;
+            TextboxCenaProduktu.Text = string.Empty;
+            TextboxIloscProduktu.Text = string.Empty;
+            ComboboxKategoriaProduktu.SelectedIndex = -1; //ustawienie na brak wybranej pozycji
+            CheckBox_DostepnoscProduktu.IsChecked = false;
+            EtykietaPodglad.Text = string.Empty;
+            TextboxNazwaProduktu.Focus(); //ustawienie kursora na polu nazwy produktu
         }
     }
 }
