@@ -1,10 +1,9 @@
 ﻿<!--Window może mieć tylko jednego potomka-->
     <Window x:Class="AplikacjaOkienkowa.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:AplikacjaOkienkowa"
         mc:Ignorable="d"
         Title="Katalog okienkowy" Height="600" Width="800" Closing="ZamykanieOkna">
     <Window.Background>
@@ -35,7 +34,8 @@
         <Button Grid.Row="0" Grid.Column="1"
                 x:Name="ButtonOdswiez"
                 Content="Odśwież"
-                Margin="10"/>
+                Margin="10" 
+                Click="OdswiezStatyski"/>
         <!--Lista produktow - placeholder, rozciągnieta na dwie kolumny-->
         <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                    x:Name="TextblockListaProduktow"
@@ -78,8 +78,9 @@
             <!--Dostępność-->
             <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" x:Name="CheckBox_DostepnoscProduktu" Content="Produkt dostępny" Margin="0, 10" Checked="ZmianaDostepnosci" Unchecked="ZmianaDostepnosci"/>
             <!--Dodaj-->
-            <Button x:Name="ButtonDodaj" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Dodaj" Click="DodajProdukt" />
-            <TextBlock  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" x:Name="EtykietaPodglad" Text="Podgląd" Margin="0, 10"/>
+            <Button x:Name="ButtonDodaj" Grid.Row="5" Grid.Column="0" Content="Dodaj" Click="DodajProdukt" IsDefault="True"/>
+            <Button x:Name="ButtonWyczysc" Grid.Row="5" Grid.Column="1" Content="Wyczyść" Click="WyczysCliked" />
+            <TextBlock  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" x:Name="EtykietaPodglad" Text="" Margin="0, 10" Foreground="Green"/>
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
@@ -110,8 +111,7 @@
                     x:Name="ButtonZamknij"
                     Width="auto"
                     Margin="0,0,10,0"
-                    Click="ZamknijOknoButton"
-/>
+                    Click="ZamknijOknoButton"/>
         </Grid>
         <!--
         <StackPanel Grid.Row="2" Grid.Column="0" 

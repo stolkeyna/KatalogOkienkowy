@@ -91,7 +91,6 @@ namespace AplikacjaOkienkowa
             if(ComboboxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? string.Empty;
-                EtykietaPodglad.Text = $"Wybrano kategorie: {wybranaKategoria}";
             }
         }
 
@@ -143,18 +142,7 @@ namespace AplikacjaOkienkowa
                 {
                     ButtonDodaj.IsEnabled = false; //jeżeli niepoprawne zostaje wyłączony
                 }
-                GenerujPodglad();
             }
-        }
-        public void GenerujPodglad()
-        {
-            string podgladProduktu = string.Empty;
-            podgladProduktu += $"Nazwa: {TextboxNazwaProduktu.Text}, \n";
-            podgladProduktu += $"Cena: {TextboxCenaProduktu.Text}, \n";
-            podgladProduktu += $"Ilość: {TextboxIloscProduktu.Text}, \n";
-            podgladProduktu += $"Kategoria: {(ComboboxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}, \n";
-            podgladProduktu += $"Dostępność: {(CheckBox_DostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
-            EtykietaPodglad.Text = podgladProduktu;
         }
 
         private void DodajProdukt(object sender, RoutedEventArgs e)
@@ -188,8 +176,7 @@ namespace AplikacjaOkienkowa
             nowyProdukt.IsAvailable = dostepny;
             //dodajemy produkt do listy
             products.Add(nowyProdukt);
-            AktualizujStatystki();
-            WyczyscFormularz();
+            EtykietaPodglad.Text = $"Dodano produkt: {nowyProdukt.Name}";
         }
         private void WyczyscFormularz()
         {
@@ -200,6 +187,16 @@ namespace AplikacjaOkienkowa
             CheckBox_DostepnoscProduktu.IsChecked = false;
             EtykietaPodglad.Text = string.Empty;
             TextboxNazwaProduktu.Focus(); //ustawienie kursora na polu nazwy produktu
+        }
+
+        private void OdswiezStatyski(object sender, RoutedEventArgs e)
+        {
+            AktualizujStatystki();
+        }
+
+        private void WyczysCliked(object sender, RoutedEventArgs e)
+        {
+            WyczyscFormularz();
         }
     }
 }
