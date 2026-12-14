@@ -49,6 +49,10 @@ namespace AplikacjaOkienkowa
 
         public string Category;
         public int Ammount { get; private set; }
+        public bool IsAvailable
+        {
+            get; set;
+        }
         public int MinimalAmmount { get; set; }
 
         //właściwość wyliczana - nie przechowujemy tego tylko liczymy na żywo

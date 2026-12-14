@@ -156,5 +156,39 @@ namespace AplikacjaOkienkowa
             podgladProduktu += $"Dostępność: {(CheckBox_DostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
             EtykietaPodglad.Text = podgladProduktu;
         }
+
+        private void DodajProdukt(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TextboxNazwaProduktu.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta!", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return; //jeżeli nazwa jest pusta to return wyjdzie z metody i nic dalej się nie wykona
+            }
+            string nazwa = TextboxNazwaProduktu.Text;
+            if(double.TryParse(TextboxCenaProduktu.Text, out double cena) == false || cena < 0) //out oznacza że cena zostanie przypisana do zmiennej cena, jeżeli to nie dodać TryParse zwróci tylko bool
+            {
+                MessageBox.Show("Cena produktu musi być liczbą nieujemną!", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if(int.TryParse(TextboxIloscProduktu.Text, out int ilosc) == false || ilosc < 0)
+            {
+                MessageBox.Show("Ilość produktu musi być liczbą całkowitą nieujemną!", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            //czytamy kategorie - jako kontent ComboBoxItem na podstawie wybranego elementu ComboBox
+            if(ComboboxKategoriaProduktu.SelectedItem is not ComboBoxItem wybranaPozycja)
+            {
+                MessageBox.Show("Nie wybrano kategorii produktu!", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string kategoria = wybranaPozycja.Content.ToString() ?? "Brak kategorii";
+
+            bool dostepny = CheckBox_DostepnoscProduktu.IsChecked == true;
+            Product nowyProdukt = new Product(nazwa, cena, kategoria, ilosc, 0);
+            nowyProdukt.IsAvailable = dostepny;
+            //dodajemy produkt do listy
+            products.Add(nowyProdukt);
+            AktualizujStatystki();
+        }
     }
 }
